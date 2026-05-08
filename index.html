@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wakayunan - ReseÃ±as de Perfumes Premium</title>
+    <title>Wakayunan - Premium Perfume Reviews</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -577,8 +577,7 @@ button {
     font-size: 0.85rem;
     color: var(--text-muted);
 }
-
-</style>
+    </style>
 </head>
 <body>
 
@@ -588,17 +587,17 @@ button {
             <h1 id="siteLogoText">Wakayunan</h1>
         </div>
         <div class="search-container">
-            <input type="text" id="searchInput" placeholder="Buscar fragancia...">
+            <input type="text" id="searchInput" placeholder="Search fragrance...">
             <button id="searchBtn"><i class="fas fa-search"></i></button>
         </div>
         <div class="nav-actions">
-            <button id="settingsBtn" class="btn-icon admin-only hidden" title="Ajustes del Sitio" style="margin-right: 10px;"><i class="fas fa-cog"></i></button>
-            <button id="adminBtn" class="btn-outline hidden">AÃ±adir Perfume</button>
-            <button id="loginBtn" class="btn-primary"><i class="fab fa-google"></i> Acceder</button>
+            <button id="settingsBtn" class="btn-icon admin-only hidden" title="Site Settings" style="margin-right: 10px;"><i class="fas fa-cog"></i></button>
+            <button id="adminBtn" class="btn-outline hidden">Add Perfume</button>
+            <button id="loginBtn" class="btn-primary"><i class="fab fa-google"></i> Log In</button>
             <div id="userProfile" class="user-profile hidden">
-                <img src="https://ui-avatars.com/api/?name=Usuario&background=D4AF37&color=000" alt="Avatar" class="avatar" id="userAvatarImg">
-                <span id="userNameDisplay">Usuario</span>
-                <button id="logoutBtn" class="btn-icon" title="Cerrar sesiÃ³n"><i class="fas fa-sign-out-alt"></i></button>
+                <img src="https://ui-avatars.com/api/?name=User&background=D4AF37&color=000" alt="Avatar" class="avatar" id="userAvatarImg">
+                <span id="userNameDisplay">User</span>
+                <button id="logoutBtn" class="btn-icon" title="Log Out"><i class="fas fa-sign-out-alt"></i></button>
             </div>
         </div>
     </header>
@@ -606,14 +605,14 @@ button {
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <h2>Descubre la Esencia Perfecta</h2>
-            <p>Explora reseÃ±as detalladas de las fragancias mÃ¡s exclusivas del mundo. Encuentra tu aroma ideal.</p>
+            <h2>Discover the Perfect Essence</h2>
+            <p>Explore detailed reviews of the world's most exclusive fragrances. Find your ideal scent.</p>
         </div>
     </section>
 
     <!-- Main Content -->
     <main class="container">
-        <h3 class="section-title">Perfumes Populares</h3>
+        <h3 class="section-title">Popular Perfumes</h3>
         <div id="perfumesGrid" class="grid">
             <!-- Perfume cards will be injected here by JS -->
         </div>
@@ -632,10 +631,10 @@ button {
                 <div class="perfume-info">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                         <div>
-                            <h2 id="detailName" class="detail-title">Nombre</h2>
-                            <h4 id="detailBrand" class="detail-brand">Marca</h4>
+                            <h2 id="detailName" class="detail-title">Name</h2>
+                            <h4 id="detailBrand" class="detail-brand">Brand</h4>
                         </div>
-                        <button id="deletePerfumeBtn" class="btn-outline admin-only hidden" style="border-color: #ff4444; color: #ff4444; padding: 5px 15px; font-size: 0.9rem;" title="Eliminar perfume"><i class="fas fa-trash"></i> Eliminar</button>
+                        <button id="deletePerfumeBtn" class="btn-outline admin-only hidden" style="border-color: #ff4444; color: #ff4444; padding: 5px 15px; font-size: 0.9rem;" title="Delete perfume"><i class="fas fa-trash"></i> Delete</button>
                     </div>
                     <div class="rating-display" id="detailRating">
                         <!-- Stars -->
@@ -643,18 +642,18 @@ button {
                     <div class="tags" id="detailTags">
                         <!-- Tags -->
                     </div>
-                    <p id="detailDescription" class="detail-desc">DescripciÃ³n...</p>
+                    <p id="detailDescription" class="detail-desc">Description...</p>
                     
                     <div class="reviews-section">
-                        <h3>Comentarios</h3>
+                        <h3>Reviews</h3>
                         <div id="commentsList" class="comments-list">
                             <!-- Comments injected here -->
                         </div>
                         
                         <div class="add-comment-box">
-                            <textarea id="commentInput" placeholder="Escribe tu reseÃ±a..." rows="3" disabled></textarea>
-                            <p id="loginPrompt" class="login-prompt">Debes <a href="#" id="promptLoginLink">iniciar sesiÃ³n con Google</a> para comentar.</p>
-                            <button id="submitCommentBtn" class="btn-primary hidden">Publicar ReseÃ±a</button>
+                            <textarea id="commentInput" placeholder="Write your review..." rows="3" disabled></textarea>
+                            <p id="loginPrompt" class="login-prompt">You must <a href="#" id="promptLoginLink">log in with Google</a> to comment.</p>
+                            <button id="submitCommentBtn" class="btn-primary hidden">Post Review</button>
                         </div>
                     </div>
                 </div>
@@ -666,34 +665,34 @@ button {
     <div id="adminModal" class="modal">
         <div class="modal-content">
             <span class="close-admin-btn">&times;</span>
-            <h2 class="modal-title">Agregar Nuevo Perfume</h2>
-            <p class="admin-note">Nota: Este perfume se guardarÃ¡ en tu navegador.</p>
+            <h2 class="modal-title">Add New Perfume</h2>
+            <p class="admin-note">Note: This perfume will be saved locally in your browser.</p>
             <form id="addPerfumeForm">
                 <div class="form-group">
-                    <label for="pName">Nombre del Perfume</label>
+                    <label for="pName">Perfume Name</label>
                     <input type="text" id="pName" required>
                 </div>
                 <div class="form-group">
-                    <label for="pBrand">Marca</label>
+                    <label for="pBrand">Brand</label>
                     <input type="text" id="pBrand" required>
                 </div>
                 <div class="form-group">
-                    <label for="pImage">URL de la Imagen</label>
-                    <input type="url" id="pImage" required placeholder="https://ejemplo.com/imagen.jpg">
+                    <label for="pImage">Image URL</label>
+                    <input type="url" id="pImage" required placeholder="https://example.com/image.jpg">
                 </div>
                 <div class="form-group">
-                    <label for="pDesc">DescripciÃ³n de la fragancia</label>
+                    <label for="pDesc">Fragrance Description</label>
                     <textarea id="pDesc" rows="3" required></textarea>
                 </div>
                 <div class="form-group">
-                    <label for="pRating">CalificaciÃ³n (1-5)</label>
+                    <label for="pRating">Rating (1-5)</label>
                     <input type="number" id="pRating" min="1" max="5" required>
                 </div>
                 <div class="form-group">
-                    <label for="pTags">Notas (separadas por coma)</label>
-                    <input type="text" id="pTags" required placeholder="Ej: Amaderado, CÃ­trico, Vainilla">
+                    <label for="pTags">Notes (comma separated)</label>
+                    <input type="text" id="pTags" required placeholder="Ex: Woody, Citrus, Vanilla">
                 </div>
-                <button type="submit" class="btn-primary full-width">Guardar Perfume</button>
+                <button type="submit" class="btn-primary full-width">Save Perfume</button>
             </form>
         </div>
     </div>
@@ -702,13 +701,13 @@ button {
     <div id="loginModal" class="modal">
         <div class="modal-content login-content">
             <span class="close-login-btn">&times;</span>
-            <h2 class="modal-title"><i class="fab fa-google"></i> Iniciar SesiÃ³n</h2>
-            <p style="text-align:center; margin-bottom: 20px; color: var(--text-muted);">Selecciona una cuenta para continuar a Wakayunan</p>
+            <h2 class="modal-title"><i class="fab fa-google"></i> Log In</h2>
+            <p style="text-align:center; margin-bottom: 20px; color: var(--text-muted);">Select an account to continue to Wakayunan</p>
             <div class="google-accounts">
-                <div class="google-account-item" onclick="simulateLogin('Laura GÃ³mez', 'laura@gmail.com')">
+                <div class="google-account-item" onclick="simulateLogin('Laura Gomez', 'laura@gmail.com')">
                     <img src="https://ui-avatars.com/api/?name=Laura+Gomez&background=D4AF37&color=000" alt="Avatar">
                     <div class="acc-info">
-                        <strong>Laura GÃ³mez</strong>
+                        <strong>Laura Gomez</strong>
                         <span>laura@gmail.com</span>
                     </div>
                 </div>
@@ -719,10 +718,10 @@ button {
                         <span>carlosr@gmail.com</span>
                     </div>
                 </div>
-                <div class="google-account-item" onclick="simulateLogin('Tu Nombre', 'tu.correo@gmail.com')">
-                    <img src="https://ui-avatars.com/api/?name=Tu+Nombre&background=D4AF37&color=000" alt="Avatar">
+                <div class="google-account-item" onclick="simulateLogin('Your Name (Admin)', 'tu.correo@gmail.com')">
+                    <img src="https://ui-avatars.com/api/?name=Your+Name&background=D4AF37&color=000" alt="Avatar">
                     <div class="acc-info">
-                        <strong>Tu Nombre (Probar)</strong>
+                        <strong>Your Name (Admin)</strong>
                         <span>tu.correo@gmail.com</span>
                     </div>
                 </div>
@@ -734,31 +733,31 @@ button {
     <div id="settingsModal" class="modal">
         <div class="modal-content">
             <span class="close-settings-btn">&times;</span>
-            <h2 class="modal-title"><i class="fas fa-cog"></i> Ajustes del Sitio</h2>
+            <h2 class="modal-title"><i class="fas fa-cog"></i> Site Settings</h2>
             <form id="settingsForm">
                 <div class="form-group">
-                    <label for="siteNameInput">Nombre de la PÃ¡gina (Logo)</label>
+                    <label for="siteNameInput">Site Name (Logo)</label>
                     <input type="text" id="siteNameInput" required>
                 </div>
-                <button type="submit" class="btn-primary full-width">Guardar Cambios</button>
+                <button type="submit" class="btn-primary full-width">Save Changes</button>
             </form>
         </div>
     </div>
 
     <script>
-// Datos Iniciales (Visibles para todos porque estÃ¡n en el cÃ³digo)
+// Initial Data 
 const initialPerfumes = [
     {
         id: "p1",
         name: "Bleu de Chanel",
         brand: "Chanel",
         image: "https://images.unsplash.com/photo-1523293115678-d2900f52f2a2?auto=format&fit=crop&q=80",
-        description: "Una fragancia amaderada aromÃ¡tica con una estela cautivadora. Un clÃ¡sico moderno para el hombre elegante que no teme mostrar su lado sofisticado y seguro de sÃ­ mismo. Perfecto para cualquier ocasiÃ³n.",
+        description: "An aromatic woody fragrance with a captivating trail. A modern classic for the elegant man who is not afraid to show his sophisticated and self-confident side. Perfect for any occasion.",
         rating: 5,
-        tags: ["Amaderado", "CÃ­trico", "Elegante"],
+        tags: ["Woody", "Citrus", "Elegant"],
         reviews: [
-            { author: "Carlos M.", text: "Mi perfume favorito para reuniones importantes. Dura todo el dÃ­a y siempre recibo cumplidos." },
-            { author: "Laura GÃ³mez", text: "Se lo regalÃ© a mi esposo, huele increÃ­ble. Muy masculino." }
+            { author: "Carlos M.", text: "My favorite perfume for important meetings. It lasts all day and I always get compliments." },
+            { author: "Laura Gomez", text: "I gifted it to my husband, smells amazing. Very masculine." }
         ]
     },
     {
@@ -766,11 +765,11 @@ const initialPerfumes = [
         name: "Baccarat Rouge 540",
         brand: "Maison Francis Kurkdjian",
         image: "https://images.unsplash.com/photo-1595532542520-50ca15555d40?auto=format&fit=crop&q=80",
-        description: "Luminoso y sofisticado, se posa en la piel como un suspiro floral ambarino y amaderado. Es una verdadera obra de arte de la perfumerÃ­a moderna, un aroma que hipnotiza.",
+        description: "Luminous and sophisticated, it lays on the skin like an amber, floral, and woody breeze. A true work of modern perfumery art, an aroma that mesmerizes.",
         rating: 5,
-        tags: ["Ãmbar", "Floral", "Lujo"],
+        tags: ["Amber", "Floral", "Luxury"],
         reviews: [
-            { author: "Ana R.", text: "Simplemente espectacular. Nunca paso desapercibida con Ã©l." }
+            { author: "Ana R.", text: "Simply spectacular. I never go unnoticed with it." }
         ]
     },
     {
@@ -778,9 +777,9 @@ const initialPerfumes = [
         name: "Oud Wood",
         brand: "Tom Ford",
         image: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&q=80",
-        description: "Raro, exÃ³tico y distintivo. La madera de Oud es uno de los ingredientes mÃ¡s raros, preciosos y caros del mundo en el arsenal de un perfumista.",
+        description: "Rare, exotic, and distinctive. Oud wood is one of the most rare, precious, and expensive ingredients in a perfumer's arsenal.",
         rating: 4,
-        tags: ["Oud", "Especiado", "Nocturno"],
+        tags: ["Oud", "Spicy", "Night"],
         reviews: []
     },
     {
@@ -788,11 +787,11 @@ const initialPerfumes = [
         name: "Acqua di Gio",
         brand: "Giorgio Armani",
         image: "https://images.unsplash.com/photo-1590156546946-ce55a12a6a5d?auto=format&fit=crop&q=80",
-        description: "Una fragancia mÃ­tica, fresca y acuÃ¡tica. Captura la energÃ­a del mar para aportar fuerza y vitalidad a quien lo lleva puesto.",
+        description: "A mythical, fresh, and aquatic fragrance. It captures the energy of the sea to bring strength and vitality to whoever wears it.",
         rating: 4,
-        tags: ["AcuÃ¡tico", "Fresco", "Verano"],
+        tags: ["Aquatic", "Fresh", "Summer"],
         reviews: [
-            { author: "Javier T.", text: "El clÃ¡sico de verano. Nunca falla, es muy refrescante." }
+            { author: "Javier T.", text: "The summer classic. Never fails, very refreshing." }
         ]
     },
     {
@@ -800,9 +799,9 @@ const initialPerfumes = [
         name: "Black Orchid",
         brand: "Tom Ford",
         image: "https://images.unsplash.com/photo-1615397323602-5ee3a654dfbb?auto=format&fit=crop&q=80",
-        description: "Lujosa y sensual fragancia de acordes ricos y oscuros y una seductora pÃ³cima de orquÃ­deas negras y especias.",
+        description: "Luxurious and sensual fragrance of rich, dark accords and an alluring potion of black orchids and spice.",
         rating: 5,
-        tags: ["Floral", "Especiado", "Oscuro"],
+        tags: ["Floral", "Spicy", "Dark"],
         reviews: []
     },
     {
@@ -810,16 +809,16 @@ const initialPerfumes = [
         name: "Sauvage",
         brand: "Dior",
         image: "https://images.unsplash.com/photo-1634568603610-c4eec4e47822?auto=format&fit=crop&q=80",
-        description: "Una composiciÃ³n radicalmente fresca, dictada por un nombre que suena como un manifiesto. Eso fue lo que quiso FranÃ§ois Demachy, Perfumista-Creador Dior.",
+        description: "A radically fresh composition, dictated by a name that has the ring of a manifesto. That was the way François Demachy, Dior Perfumer-Creator, wanted it.",
         rating: 4,
-        tags: ["Fresco", "Amaderado", "Intenso"],
+        tags: ["Fresh", "Woody", "Intense"],
         reviews: []
     }
 ];
 
 // App State
 let perfumes = [];
-let currentUser = null; // null si no estÃ¡ logueado
+let currentUser = null; 
 let currentViewingPerfumeId = null;
 
 // DOM Elements
@@ -850,21 +849,14 @@ const loginPrompt = document.getElementById('loginPrompt');
 
 // Init
 function init() {
-    // Cargar nombre del sitio si el admin lo cambiÃ³
     const customSiteName = localStorage.getItem('wakayunan_site_name');
     if (customSiteName) {
         document.getElementById('siteLogoText').textContent = customSiteName;
     }
 
-    // Para esta respuesta a tu duda: Primero cargamos los hardcodeados
-    // y luego los mezclamos con los que el usuario haya agregado en localStorage
     const stored = localStorage.getItem('wakayunan_perfumes');
     if (stored) {
         const localPerfumes = JSON.parse(stored);
-        // Combinar evitando duplicados iniciales si existiera una lÃ³gica compleja,
-        // pero por simplicidad, los initialPerfumes siempre estÃ¡n.
-        // Solo guardamos en localStorage los NUEVOS o las modificaciones (reviews).
-        // En un caso real esto se manejarÃ­a en BD.
         perfumes = localPerfumes;
     } else {
         perfumes = [...initialPerfumes];
@@ -901,7 +893,7 @@ function renderGrid(data) {
     grid.innerHTML = '';
     
     if (data.length === 0) {
-        grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted); font-size: 1.2rem; padding: 40px;">No se encontraron fragancias.</p>';
+        grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted); font-size: 1.2rem; padding: 40px;">No fragrances found.</p>';
         return;
     }
 
@@ -911,7 +903,7 @@ function renderGrid(data) {
         card.onclick = () => openPerfumeModal(p.id);
 
         card.innerHTML = `
-            <img src="${p.image}" alt="${p.name}" class="card-img" onerror="this.src='https://via.placeholder.com/300x300/121212/d4af37?text=Sin+Imagen'">
+            <img src="${p.image}" alt="${p.name}" class="card-img" onerror="this.src='https://via.placeholder.com/300x300/121212/d4af37?text=No+Image'">
             <div class="card-content">
                 <h3 class="card-title">${p.name}</h3>
                 <p class="card-brand">${p.brand}</p>
@@ -943,7 +935,6 @@ function setupEventListeners() {
     searchInput.addEventListener('keyup', (e) => {
         if (e.key === 'Enter') handleSearch();
     });
-    // BÃºsqueda en tiempo real
     searchInput.addEventListener('input', handleSearch);
 
     // Modals open/close
@@ -1004,7 +995,7 @@ function handleAddPerfume(e) {
         reviews: []
     };
 
-    perfumes.unshift(newPerfume); // Agrega al principio
+    perfumes.unshift(newPerfume); 
     saveData();
     renderGrid(perfumes);
     
@@ -1033,7 +1024,7 @@ function openPerfumeModal(id) {
     const imgEl = document.getElementById('detailImage');
     imgEl.src = p.image;
     imgEl.onerror = function() {
-        this.src = 'https://via.placeholder.com/300x300/121212/d4af37?text=Sin+Imagen';
+        this.src = 'https://via.placeholder.com/300x300/121212/d4af37?text=No+Image';
     };
     
     document.getElementById('detailName').textContent = p.name;
@@ -1052,7 +1043,7 @@ function renderComments(reviews) {
     list.innerHTML = '';
 
     if (!reviews || reviews.length === 0) {
-        list.innerHTML = '<p style="color: var(--text-muted); font-size: 0.95rem;">No hay reseÃ±as aÃºn. Â¡SÃ© el primero en opinar!</p>';
+        list.innerHTML = '<p style="color: var(--text-muted); font-size: 0.95rem;">No reviews yet. Be the first to share your thoughts!</p>';
         return;
     }
 
@@ -1079,7 +1070,6 @@ function checkLoginStatus() {
     }
 }
 
-// Global function para el onclick del HTML
 window.simulateLogin = function(name, email) {
     const isAdmin = (email === 'tu.correo@gmail.com');
     currentUser = { name, email, isAdmin };
@@ -1100,7 +1090,6 @@ function updateUIForLogin() {
     userNameDisplay.textContent = currentUser.name;
     userAvatarImg.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.name)}&background=D4AF37&color=000`;
     
-    // Admin features
     if (currentUser.isAdmin) {
         adminBtn.classList.remove('hidden');
         document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
@@ -1109,9 +1098,8 @@ function updateUIForLogin() {
         document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
     }
 
-    // Update Comment box
     commentInput.disabled = false;
-    commentInput.placeholder = "Escribe tu reseÃ±a...";
+    commentInput.placeholder = "Write your review...";
     loginPrompt.classList.add('hidden');
     submitCommentBtn.classList.remove('hidden');
 }
@@ -1120,14 +1108,12 @@ function updateUIForLogout() {
     loginBtn.classList.remove('hidden');
     userProfile.classList.add('hidden');
     
-    // Admin features
     adminBtn.classList.add('hidden');
     document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
 
-    // Update Comment box
     commentInput.disabled = true;
     commentInput.value = '';
-    commentInput.placeholder = "Inicia sesiÃ³n para escribir una reseÃ±a...";
+    commentInput.placeholder = "Log in to write a review...";
     loginPrompt.classList.remove('hidden');
     submitCommentBtn.classList.add('hidden');
 }
@@ -1143,7 +1129,7 @@ function handleAddComment() {
     if (pIndex > -1) {
         if (!perfumes[pIndex].reviews) perfumes[pIndex].reviews = [];
         
-        perfumes[pIndex].reviews.unshift({ // Add to beginning of comments
+        perfumes[pIndex].reviews.unshift({ 
             author: currentUser.name,
             text: text
         });
@@ -1158,7 +1144,7 @@ function handleAddComment() {
 function handleDeletePerfume() {
     if (!currentUser || !currentUser.isAdmin) return;
     
-    if (confirm("Â¿EstÃ¡s seguro de que quieres eliminar este perfume?")) {
+    if (confirm("Are you sure you want to delete this perfume?")) {
         perfumes = perfumes.filter(p => p.id !== currentViewingPerfumeId);
         saveData();
         renderGrid(perfumes);
@@ -1168,7 +1154,6 @@ function handleDeletePerfume() {
 
 // Run app
 document.addEventListener('DOMContentLoaded', init);
-
-</script>
+    </script>
 </body>
 </html>
