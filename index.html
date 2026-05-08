@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wakayunan - ReseÃ±as de Perfumes Premium</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+/* Color Variables */
+:root {
+    --bg-color: #080808;
+    --card-bg: #121212;
+    --text-main: #FAF9F6; /* Off-white */
+    --text-muted: #a0a0a0;
+    --accent-gold: #D4AF37;
+    --accent-gold-hover: #b5952f;
+    --border-color: #2a2a2a;
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: rgba(8, 8, 8, 0.95);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo h1 {
+    color: var(--accent-gold);
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 25px;
+    padding: 5px 15px;
+    width: 350px;
+}
+
+.search-container input {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    padding: 8px;
+    width: 100%;
+    outline: none;
+    font-family: var(--font-body);
+}
+
+.search-container button {
+    background: transparent;
+    border: none;
+    color: var(--accent-gold);
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Buttons */
+button {
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-gold);
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-gold-hover);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
+    padding: 10px 20px;
+    border-radius: 25px;
+}
+
+.btn-outline:hover {
+    background-color: var(--accent-gold);
+    color: #000;
+}
+
+.btn-icon {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 1.2rem;
+}
+
+.btn-icon:hover {
+    color: var(--accent-gold);
+}
+
+.full-width {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Hero Section */
+.hero {
+    height: 45vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80') center/cover;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero-content h2 {
+    font-size: 3.5rem;
+    color: var(--accent-gold);
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    color: #ddd;
+}
+
+/* Section Title */
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin: 60px 0 40px;
+    color: var(--accent-gold);
+    position: relative;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent-gold);
+    margin: 15px auto 0;
+}
+
+/* Grid & Cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding-bottom: 80px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.1);
+    border-color: var(--accent-gold);
+}
+
+.card-img {
+    height: 320px;
+    width: 100%;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    font-size: 1.6rem;
+    margin-bottom: 5px;
+    color: var(--text-main);
+}
+
+.card-brand {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.card-desc {
+    font-size: 0.95rem;
+    color: #bbb;
+    margin-bottom: 20px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Ratings */
+.stars {
+    color: var(--accent-gold);
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+.stars .far {
+    color: #444;
+}
+
+/* Tags */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.tag {
+    background-color: rgba(212, 175, 55, 0.08);
+    color: var(--accent-gold);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* User Profile Header */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-profile.hidden {
+    display: none;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-gold);
+}
+
+/* Modals */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+}
+
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    padding: 40px;
+    border: 1px solid var(--accent-gold);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.large-modal {
+    max-width: 950px;
+}
+
+.close-btn, .close-admin-btn, .close-login-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: var(--text-muted);
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover, .close-admin-btn:hover, .close-login-btn:hover {
+    color: var(--accent-gold);
+}
+
+.modal-title {
+    color: var(--accent-gold);
+    margin-bottom: 5px;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.admin-note {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 6px;
+    font-family: var(--font-body);
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+}
+
+/* Perfume Detail Modal */
+.perfume-detail-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.perfume-image-container {
+    flex: 1;
+    min-width: 300px;
+}
+
+.perfume-image-container img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.perfume-info {
+    flex: 1.5;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-title {
+    font-size: 2.8rem;
+    color: var(--accent-gold);
+    margin-bottom: 5px;
+    line-height: 1.1;
+}
+
+.detail-brand {
+    font-family: var(--font-body);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.detail-desc {
+    margin: 25px 0;
+    font-size: 1.1rem;
+    color: #ccc;
+}
+
+/* Reviews Section */
+.reviews-section {
+    margin-top: 30px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 25px;
+}
+
+.reviews-section h3 {
+    margin-bottom: 20px;
+    color: var(--accent-gold);
+    font-size: 1.8rem;
+}
+
+.comments-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 25px;
+}
+
+.comment-item {
+    background-color: rgba(255,255,255,0.03);
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.comment-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-gold);
+}
+
+.comment-author {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--accent-gold);
+}
+
+.comment-text {
+    font-size: 0.95rem;
+    color: #ddd;
+}
+
+.add-comment-box {
+    background-color: rgba(0,0,0,0.5);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.add-comment-box textarea {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 12px;
+    border-radius: 6px;
+    resize: vertical;
+    font-family: var(--font-body);
+    margin-bottom: 15px;
+}
+
+.add-comment-box textarea:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+}
+
+.login-prompt {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.login-prompt a {
+    color: var(--accent-gold);
+    text-decoration: none;
+}
+
+.login-prompt a:hover {
+    text-decoration: underline;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Login Simulation Styles */
+.google-accounts {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.google-account-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.google-account-item:hover {
+    border-color: var(--accent-gold);
+    background-color: rgba(212, 175, 55, 0.08);
+}
+
+.google-account-item img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+
+.acc-info strong {
+    display: block;
+    color: var(--text-main);
+    font-size: 1.1rem;
+}
+
+.acc-info span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+</style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="logo">
+            <h1 id="siteLogoText">Wakayunan</h1>
+        </div>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Buscar fragancia...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="nav-actions">
+            <button id="settingsBtn" class="btn-icon admin-only hidden" title="Ajustes del Sitio" style="margin-right: 10px;"><i class="fas fa-cog"></i></button>
+            <button id="adminBtn" class="btn-outline hidden">AÃ±adir Perfume</button>
+            <button id="loginBtn" class="btn-primary"><i class="fab fa-google"></i> Acceder</button>
+            <div id="userProfile" class="user-profile hidden">
+                <img src="https://ui-avatars.com/api/?name=Usuario&background=D4AF37&color=000" alt="Avatar" class="avatar" id="userAvatarImg">
+                <span id="userNameDisplay">Usuario</span>
+                <button id="logoutBtn" class="btn-icon" title="Cerrar sesiÃ³n"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Descubre la Esencia Perfecta</h2>
+            <p>Explora reseÃ±as detalladas de las fragancias mÃ¡s exclusivas del mundo. Encuentra tu aroma ideal.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <h3 class="section-title">Perfumes Populares</h3>
+        <div id="perfumesGrid" class="grid">
+            <!-- Perfume cards will be injected here by JS -->
+        </div>
+    </main>
+
+    <!-- Modals -->
+
+    <!-- Perfume Detail Modal -->
+    <div id="perfumeModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close-btn">&times;</span>
+            <div class="perfume-detail-layout">
+                <div class="perfume-image-container">
+                    <img id="detailImage" src="" alt="Perfume">
+                </div>
+                <div class="perfume-info">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <h2 id="detailName" class="detail-title">Nombre</h2>
+                            <h4 id="detailBrand" class="detail-brand">Marca</h4>
+                        </div>
+                        <button id="deletePerfumeBtn" class="btn-outline admin-only hidden" style="border-color: #ff4444; color: #ff4444; padding: 5px 15px; font-size: 0.9rem;" title="Eliminar perfume"><i class="fas fa-trash"></i> Eliminar</button>
+                    </div>
+                    <div class="rating-display" id="detailRating">
+                        <!-- Stars -->
+                    </div>
+                    <div class="tags" id="detailTags">
+                        <!-- Tags -->
+                    </div>
+                    <p id="detailDescription" class="detail-desc">DescripciÃ³n...</p>
+                    
+                    <div class="reviews-section">
+                        <h3>Comentarios</h3>
+                        <div id="commentsList" class="comments-list">
+                            <!-- Comments injected here -->
+                        </div>
+                        
+                        <div class="add-comment-box">
+                            <textarea id="commentInput" placeholder="Escribe tu reseÃ±a..." rows="3" disabled></textarea>
+                            <p id="loginPrompt" class="login-prompt">Debes <a href="#" id="promptLoginLink">iniciar sesiÃ³n con Google</a> para comentar.</p>
+                            <button id="submitCommentBtn" class="btn-primary hidden">Publicar ReseÃ±a</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin/Add Perfume Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close-admin-btn">&times;</span>
+            <h2 class="modal-title">Agregar Nuevo Perfume</h2>
+            <p class="admin-note">Nota: Este perfume se guardarÃ¡ en tu navegador.</p>
+            <form id="addPerfumeForm">
+                <div class="form-group">
+                    <label for="pName">Nombre del Perfume</label>
+                    <input type="text" id="pName" required>
+                </div>
+                <div class="form-group">
+                    <label for="pBrand">Marca</label>
+                    <input type="text" id="pBrand" required>
+                </div>
+                <div class="form-group">
+                    <label for="pImage">URL de la Imagen</label>
+                    <input type="url" id="pImage" required placeholder="https://ejemplo.com/imagen.jpg">
+                </div>
+                <div class="form-group">
+                    <label for="pDesc">DescripciÃ³n de la fragancia</label>
+                    <textarea id="pDesc" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="pRating">CalificaciÃ³n (1-5)</label>
+                    <input type="number" id="pRating" min="1" max="5" required>
+                </div>
+                <div class="form-group">
+                    <label for="pTags">Notas (separadas por coma)</label>
+                    <input type="text" id="pTags" required placeholder="Ej: Amaderado, CÃ­trico, Vainilla">
+                </div>
+                <button type="submit" class="btn-primary full-width">Guardar Perfume</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Simulation Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content login-content">
+            <span class="close-login-btn">&times;</span>
+            <h2 class="modal-title"><i class="fab fa-google"></i> Iniciar SesiÃ³n</h2>
+            <p style="text-align:center; margin-bottom: 20px; color: var(--text-muted);">Selecciona una cuenta para continuar a Wakayunan</p>
+            <div class="google-accounts">
+                <div class="google-account-item" onclick="simulateLogin('Laura GÃ³mez', 'laura@gmail.com')">
+                    <img src="https://ui-avatars.com/api/?name=Laura+Gomez&background=D4AF37&color=000" alt="Avatar">
+                    <div class="acc-info">
+                        <strong>Laura GÃ³mez</strong>
+                        <span>laura@gmail.com</span>
+                    </div>
+                </div>
+                <div class="google-account-item" onclick="simulateLogin('Carlos Ruiz', 'carlosr@gmail.com')">
+                    <img src="https://ui-avatars.com/api/?name=Carlos+Ruiz&background=D4AF37&color=000" alt="Avatar">
+                    <div class="acc-info">
+                        <strong>Carlos Ruiz</strong>
+                        <span>carlosr@gmail.com</span>
+                    </div>
+                </div>
+                <div class="google-account-item" onclick="simulateLogin('Tu Nombre', 'tu.correo@gmail.com')">
+                    <img src="https://ui-avatars.com/api/?name=Tu+Nombre&background=D4AF37&color=000" alt="Avatar">
+                    <div class="acc-info">
+                        <strong>Tu Nombre (Probar)</strong>
+                        <span>tu.correo@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-settings-btn">&times;</span>
+            <h2 class="modal-title"><i class="fas fa-cog"></i> Ajustes del Sitio</h2>
+            <form id="settingsForm">
+                <div class="form-group">
+                    <label for="siteNameInput">Nombre de la PÃ¡gina (Logo)</label>
+                    <input type="text" id="siteNameInput" required>
+                </div>
+                <button type="submit" class="btn-primary full-width">Guardar Cambios</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+// Datos Iniciales (Visibles para todos porque estÃ¡n en el cÃ³digo)
+const initialPerfumes = [
+    {
+        id: "p1",
+        name: "Bleu de Chanel",
+        brand: "Chanel",
+        image: "https://images.unsplash.com/photo-1523293115678-d2900f52f2a2?auto=format&fit=crop&q=80",
+        description: "Una fragancia amaderada aromÃ¡tica con una estela cautivadora. Un clÃ¡sico moderno para el hombre elegante que no teme mostrar su lado sofisticado y seguro de sÃ­ mismo. Perfecto para cualquier ocasiÃ³n.",
+        rating: 5,
+        tags: ["Amaderado", "CÃ­trico", "Elegante"],
+        reviews: [
+            { author: "Carlos M.", text: "Mi perfume favorito para reuniones importantes. Dura todo el dÃ­a y siempre recibo cumplidos." },
+            { author: "Laura GÃ³mez", text: "Se lo regalÃ© a mi esposo, huele increÃ­ble. Muy masculino." }
+        ]
+    },
+    {
+        id: "p2",
+        name: "Baccarat Rouge 540",
+        brand: "Maison Francis Kurkdjian",
+        image: "https://images.unsplash.com/photo-1595532542520-50ca15555d40?auto=format&fit=crop&q=80",
+        description: "Luminoso y sofisticado, se posa en la piel como un suspiro floral ambarino y amaderado. Es una verdadera obra de arte de la perfumerÃ­a moderna, un aroma que hipnotiza.",
+        rating: 5,
+        tags: ["Ãmbar", "Floral", "Lujo"],
+        reviews: [
+            { author: "Ana R.", text: "Simplemente espectacular. Nunca paso desapercibida con Ã©l." }
+        ]
+    },
+    {
+        id: "p3",
+        name: "Oud Wood",
+        brand: "Tom Ford",
+        image: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&q=80",
+        description: "Raro, exÃ³tico y distintivo. La madera de Oud es uno de los ingredientes mÃ¡s raros, preciosos y caros del mundo en el arsenal de un perfumista.",
+        rating: 4,
+        tags: ["Oud", "Especiado", "Nocturno"],
+        reviews: []
+    },
+    {
+        id: "p4",
+        name: "Acqua di Gio",
+        brand: "Giorgio Armani",
+        image: "https://images.unsplash.com/photo-1590156546946-ce55a12a6a5d?auto=format&fit=crop&q=80",
+        description: "Una fragancia mÃ­tica, fresca y acuÃ¡tica. Captura la energÃ­a del mar para aportar fuerza y vitalidad a quien lo lleva puesto.",
+        rating: 4,
+        tags: ["AcuÃ¡tico", "Fresco", "Verano"],
+        reviews: [
+            { author: "Javier T.", text: "El clÃ¡sico de verano. Nunca falla, es muy refrescante." }
+        ]
+    },
+    {
+        id: "p5",
+        name: "Black Orchid",
+        brand: "Tom Ford",
+        image: "https://images.unsplash.com/photo-1615397323602-5ee3a654dfbb?auto=format&fit=crop&q=80",
+        description: "Lujosa y sensual fragancia de acordes ricos y oscuros y una seductora pÃ³cima de orquÃ­deas negras y especias.",
+        rating: 5,
+        tags: ["Floral", "Especiado", "Oscuro"],
+        reviews: []
+    },
+    {
+        id: "p6",
+        name: "Sauvage",
+        brand: "Dior",
+        image: "https://images.unsplash.com/photo-1634568603610-c4eec4e47822?auto=format&fit=crop&q=80",
+        description: "Una composiciÃ³n radicalmente fresca, dictada por un nombre que suena como un manifiesto. Eso fue lo que quiso FranÃ§ois Demachy, Perfumista-Creador Dior.",
+        rating: 4,
+        tags: ["Fresco", "Amaderado", "Intenso"],
+        reviews: []
+    }
+];
+
+// App State
+let perfumes = [];
+let currentUser = null; // null si no estÃ¡ logueado
+let currentViewingPerfumeId = null;
+
+// DOM Elements
+const grid = document.getElementById('perfumesGrid');
+const searchInput = document.getElementById('searchInput');
+const searchBtn = document.getElementById('searchBtn');
+
+// Modals
+const adminModal = document.getElementById('adminModal');
+const perfumeModal = document.getElementById('perfumeModal');
+const loginModal = document.getElementById('loginModal');
+const settingsModal = document.getElementById('settingsModal');
+
+// Buttons for Modals
+const adminBtn = document.getElementById('adminBtn');
+const loginBtn = document.getElementById('loginBtn');
+const logoutBtn = document.getElementById('logoutBtn');
+const promptLoginLink = document.getElementById('promptLoginLink');
+const settingsBtn = document.getElementById('settingsBtn');
+
+// Profile Elements
+const userProfile = document.getElementById('userProfile');
+const userNameDisplay = document.getElementById('userNameDisplay');
+const userAvatarImg = document.getElementById('userAvatarImg');
+const commentInput = document.getElementById('commentInput');
+const submitCommentBtn = document.getElementById('submitCommentBtn');
+const loginPrompt = document.getElementById('loginPrompt');
+
+// Init
+function init() {
+    // Cargar nombre del sitio si el admin lo cambiÃ³
+    const customSiteName = localStorage.getItem('wakayunan_site_name');
+    if (customSiteName) {
+        document.getElementById('siteLogoText').textContent = customSiteName;
+    }
+
+    // Para esta respuesta a tu duda: Primero cargamos los hardcodeados
+    // y luego los mezclamos con los que el usuario haya agregado en localStorage
+    const stored = localStorage.getItem('wakayunan_perfumes');
+    if (stored) {
+        const localPerfumes = JSON.parse(stored);
+        // Combinar evitando duplicados iniciales si existiera una lÃ³gica compleja,
+        // pero por simplicidad, los initialPerfumes siempre estÃ¡n.
+        // Solo guardamos en localStorage los NUEVOS o las modificaciones (reviews).
+        // En un caso real esto se manejarÃ­a en BD.
+        perfumes = localPerfumes;
+    } else {
+        perfumes = [...initialPerfumes];
+        saveData();
+    }
+
+    checkLoginStatus();
+    renderGrid(perfumes);
+    setupEventListeners();
+}
+
+function saveData() {
+    localStorage.setItem('wakayunan_perfumes', JSON.stringify(perfumes));
+}
+
+// Rendering
+function getStarsHTML(rating) {
+    let html = '';
+    for (let i = 1; i <= 5; i++) {
+        if (i <= rating) {
+            html += '<i class="fas fa-star"></i>';
+        } else {
+            html += '<i class="far fa-star"></i>';
+        }
+    }
+    return html;
+}
+
+function getTagsHTML(tags) {
+    return tags.map(tag => `<span class="tag">${tag.trim()}</span>`).join('');
+}
+
+function renderGrid(data) {
+    grid.innerHTML = '';
+    
+    if (data.length === 0) {
+        grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted); font-size: 1.2rem; padding: 40px;">No se encontraron fragancias.</p>';
+        return;
+    }
+
+    data.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.onclick = () => openPerfumeModal(p.id);
+
+        card.innerHTML = `
+            <img src="${p.image}" alt="${p.name}" class="card-img" onerror="this.src='https://via.placeholder.com/300x300/121212/d4af37?text=Sin+Imagen'">
+            <div class="card-content">
+                <h3 class="card-title">${p.name}</h3>
+                <p class="card-brand">${p.brand}</p>
+                <div class="stars">${getStarsHTML(p.rating)}</div>
+                <p class="card-desc">${p.description}</p>
+                <div class="tags">
+                    ${getTagsHTML(p.tags)}
+                </div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+// Search
+function handleSearch() {
+    const query = searchInput.value.toLowerCase();
+    const filtered = perfumes.filter(p => 
+        p.name.toLowerCase().includes(query) || 
+        p.brand.toLowerCase().includes(query) ||
+        p.tags.some(t => t.toLowerCase().includes(query))
+    );
+    renderGrid(filtered);
+}
+
+// Event Listeners
+function setupEventListeners() {
+    searchBtn.addEventListener('click', handleSearch);
+    searchInput.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') handleSearch();
+    });
+    // BÃºsqueda en tiempo real
+    searchInput.addEventListener('input', handleSearch);
+
+    // Modals open/close
+    adminBtn.addEventListener('click', () => adminModal.classList.add('show'));
+    settingsBtn.addEventListener('click', () => {
+        const currentName = localStorage.getItem('wakayunan_site_name') || 'Wakayunan';
+        document.getElementById('siteNameInput').value = currentName;
+        settingsModal.classList.add('show');
+    });
+    loginBtn.addEventListener('click', () => loginModal.classList.add('show'));
+    promptLoginLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        perfumeModal.classList.remove('show');
+        loginModal.classList.add('show');
+    });
+
+    document.querySelectorAll('.close-admin-btn').forEach(btn => {
+        btn.addEventListener('click', () => adminModal.classList.remove('show'));
+    });
+    document.querySelectorAll('.close-settings-btn').forEach(btn => {
+        btn.addEventListener('click', () => settingsModal.classList.remove('show'));
+    });
+    document.querySelectorAll('.close-login-btn').forEach(btn => {
+        btn.addEventListener('click', () => loginModal.classList.remove('show'));
+    });
+    document.querySelectorAll('.close-btn').forEach(btn => {
+        btn.addEventListener('click', () => perfumeModal.classList.remove('show'));
+    });
+
+    // Click outside to close modals
+    window.addEventListener('click', (e) => {
+        if (e.target === adminModal) adminModal.classList.remove('show');
+        if (e.target === perfumeModal) perfumeModal.classList.remove('show');
+        if (e.target === loginModal) loginModal.classList.remove('show');
+        if (e.target === settingsModal) settingsModal.classList.remove('show');
+    });
+
+    // Forms
+    document.getElementById('addPerfumeForm').addEventListener('submit', handleAddPerfume);
+    document.getElementById('settingsForm').addEventListener('submit', handleSaveSettings);
+    document.getElementById('deletePerfumeBtn').addEventListener('click', handleDeletePerfume);
+    submitCommentBtn.addEventListener('click', handleAddComment);
+    logoutBtn.addEventListener('click', logout);
+}
+
+// Admin Add Perfume
+function handleAddPerfume(e) {
+    e.preventDefault();
+    
+    const newPerfume = {
+        id: 'p_' + Date.now(),
+        name: document.getElementById('pName').value,
+        brand: document.getElementById('pBrand').value,
+        image: document.getElementById('pImage').value,
+        description: document.getElementById('pDesc').value,
+        rating: parseInt(document.getElementById('pRating').value),
+        tags: document.getElementById('pTags').value.split(',').map(t => t.trim()),
+        reviews: []
+    };
+
+    perfumes.unshift(newPerfume); // Agrega al principio
+    saveData();
+    renderGrid(perfumes);
+    
+    e.target.reset();
+    adminModal.classList.remove('show');
+}
+
+// Settings
+function handleSaveSettings(e) {
+    e.preventDefault();
+    const newName = document.getElementById('siteNameInput').value.trim();
+    if (newName) {
+        localStorage.setItem('wakayunan_site_name', newName);
+        document.getElementById('siteLogoText').textContent = newName;
+    }
+    settingsModal.classList.remove('show');
+}
+
+// Detail Modal
+function openPerfumeModal(id) {
+    const p = perfumes.find(x => x.id === id);
+    if (!p) return;
+
+    currentViewingPerfumeId = id;
+
+    const imgEl = document.getElementById('detailImage');
+    imgEl.src = p.image;
+    imgEl.onerror = function() {
+        this.src = 'https://via.placeholder.com/300x300/121212/d4af37?text=Sin+Imagen';
+    };
+    
+    document.getElementById('detailName').textContent = p.name;
+    document.getElementById('detailBrand').textContent = p.brand;
+    document.getElementById('detailRating').innerHTML = getStarsHTML(p.rating);
+    document.getElementById('detailTags').innerHTML = getTagsHTML(p.tags);
+    document.getElementById('detailDescription').textContent = p.description;
+
+    renderComments(p.reviews);
+    
+    perfumeModal.classList.add('show');
+}
+
+function renderComments(reviews) {
+    const list = document.getElementById('commentsList');
+    list.innerHTML = '';
+
+    if (!reviews || reviews.length === 0) {
+        list.innerHTML = '<p style="color: var(--text-muted); font-size: 0.95rem;">No hay reseÃ±as aÃºn. Â¡SÃ© el primero en opinar!</p>';
+        return;
+    }
+
+    reviews.forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'comment-item';
+        div.innerHTML = `
+            <div class="comment-header">
+                <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(r.author)}&background=D4AF37&color=000" class="comment-avatar">
+                <span class="comment-author">${r.author}</span>
+            </div>
+            <p class="comment-text">${r.text}</p>
+        `;
+        list.appendChild(div);
+    });
+}
+
+// Authentication Simulation
+function checkLoginStatus() {
+    const user = localStorage.getItem('wakayunan_user');
+    if (user) {
+        currentUser = JSON.parse(user);
+        updateUIForLogin();
+    }
+}
+
+// Global function para el onclick del HTML
+window.simulateLogin = function(name, email) {
+    const isAdmin = (email === 'tu.correo@gmail.com');
+    currentUser = { name, email, isAdmin };
+    localStorage.setItem('wakayunan_user', JSON.stringify(currentUser));
+    updateUIForLogin();
+    loginModal.classList.remove('show');
+}
+
+function logout() {
+    currentUser = null;
+    localStorage.removeItem('wakayunan_user');
+    updateUIForLogout();
+}
+
+function updateUIForLogin() {
+    loginBtn.classList.add('hidden');
+    userProfile.classList.remove('hidden');
+    userNameDisplay.textContent = currentUser.name;
+    userAvatarImg.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.name)}&background=D4AF37&color=000`;
+    
+    // Admin features
+    if (currentUser.isAdmin) {
+        adminBtn.classList.remove('hidden');
+        document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
+    } else {
+        adminBtn.classList.add('hidden');
+        document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+    }
+
+    // Update Comment box
+    commentInput.disabled = false;
+    commentInput.placeholder = "Escribe tu reseÃ±a...";
+    loginPrompt.classList.add('hidden');
+    submitCommentBtn.classList.remove('hidden');
+}
+
+function updateUIForLogout() {
+    loginBtn.classList.remove('hidden');
+    userProfile.classList.add('hidden');
+    
+    // Admin features
+    adminBtn.classList.add('hidden');
+    document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+
+    // Update Comment box
+    commentInput.disabled = true;
+    commentInput.value = '';
+    commentInput.placeholder = "Inicia sesiÃ³n para escribir una reseÃ±a...";
+    loginPrompt.classList.remove('hidden');
+    submitCommentBtn.classList.add('hidden');
+}
+
+// Add Comment
+function handleAddComment() {
+    if (!currentUser) return;
+    
+    const text = commentInput.value.trim();
+    if (!text) return;
+
+    const pIndex = perfumes.findIndex(x => x.id === currentViewingPerfumeId);
+    if (pIndex > -1) {
+        if (!perfumes[pIndex].reviews) perfumes[pIndex].reviews = [];
+        
+        perfumes[pIndex].reviews.unshift({ // Add to beginning of comments
+            author: currentUser.name,
+            text: text
+        });
+        
+        saveData();
+        renderComments(perfumes[pIndex].reviews);
+        commentInput.value = '';
+    }
+}
+
+// Delete Perfume
+function handleDeletePerfume() {
+    if (!currentUser || !currentUser.isAdmin) return;
+    
+    if (confirm("Â¿EstÃ¡s seguro de que quieres eliminar este perfume?")) {
+        perfumes = perfumes.filter(p => p.id !== currentViewingPerfumeId);
+        saveData();
+        renderGrid(perfumes);
+        perfumeModal.classList.remove('show');
+    }
+}
+
+// Run app
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
+</body>
+</html>
